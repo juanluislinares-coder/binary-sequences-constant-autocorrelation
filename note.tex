@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+
+\title{An additional necessary condition for binary sequences\\of constant periodic autocorrelation and period $N \equiv 2 \pmod 4$}
+\author{Juan Luis Linares O.\\\small ORCID: 0009-0007-6510-8409}
+\date{30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A binary sequence of period $N$ has \emph{constant autocorrelation} if its periodic autocorrelation takes one and the same value at every nonzero shift. For $N \equiv 2 \pmod 4$ that value can only be $+2$ or $-2$, and the question of whether such sequences exist was raised as an open problem by Ding~\cite{ding2008}. Mertens and Bessenrodt~\cite{mertens} had previously established two facts: that the value $-2$ is impossible for $N>2$, and that the value $+2$ forces $3t = u^2+2$ for an integer $u$, where $N = 4t-2$. In this note we add a second, independent necessary condition: \textbf{$t-1$ must also be a perfect square}. Together the two conditions are equivalent to a Pell equation and reduce the admissible periods from $N = 2, 6, 22, 26, 66, \dots$ to $N = 2, 6, 66, 902, 12546, \dots$. In particular $N=22$ and $N=26$ are excluded, which we also confirm by exhaustive search. The proof of the $-2$ case was independently verified with the Lean~4 proof assistant.
+\end{abstract}
+
+\section{Introduction}
+
+Let $A = (A_0, \dots, A_{N-1})$ with $A_j \in \{+1,-1\}$. Its periodic autocorrelation at shift $s$ is
+\begin{equation}
+\mathrm{PAF}(s) \;=\; \sum_{j=0}^{N-1} A_j \, A_{j+s}, \qquad \text{indices modulo } N.
+\end{equation}
+\emph{Source: \cite[eq.~(3)]{mertens}; \cite{ding2008}.}
+
+If $\mathrm{PAF}(s)$ takes one and the same value for every $s \not\equiv 0$, the sequence is called \emph{perfect} in~\cite{mertens}, and the set of its positions is a cyclic difference set \cite[\S2]{mertens}. Depending on $N$ modulo $4$ the best attainable value is $-1$, $1$, $2$ or $0$ \cite{ding2008}; for $N \equiv 2 \pmod 4$ it is $\pm 2$.
+
+The problem motivating this note is \textbf{open problem 3} of Ding \cite[p.~14]{ding2008}, which in its original formulation reads:
+
+\begin{quote}
+\emph{Prove or disprove that no binary sequence of period $N \equiv 2 \pmod 4$ with only out-of-phase autocorrelation $2$ (respectively $-2$) exists.}
+\end{quote}
+
+The same page notes that the balanced case is easily settled, and that no examples were known. It should be stated at the outset that part of the answer was already in the literature: \cite{mertens} contains both the exclusion of the value $-2$ and a necessary condition for the value $+2$, as well as the example of $N=6$. This note does not reopen those points; it adds one further condition.
+
+We follow the parametrisation of \cite{mertens}: $N = 4t-2$ with $t$ an integer. We write $D = \{\,j : A_j = +1\,\}$, $k = |D|$ and $\lambda_s = |D \cap (D+s)|$.
+
+\section{What was already known}
+
+\paragraph{(2.1)} The autocorrelation in terms of the set parameters:
+\begin{equation}
+\mathrm{PAF}(s) \;=\; N - 4(k-\lambda_s).
+\end{equation}
+\emph{Source: \cite[eq.~(7)]{mertens}.}
+
+By (2), $\mathrm{PAF}(s)$ being constant is equivalent to $\lambda_s$ being constant, that is, to $D$ being an $(N,k,\lambda)$ cyclic difference set; \cite[\S2]{mertens} states that ``cyclic difference sets and binary sequences with constant off-peak autocorrelations are essentially the same objects''.
+
+\paragraph{(2.2)} Every $(N,k,\lambda)$ difference set satisfies
+\begin{equation}
+k(k-1) \;=\; \lambda (N-1).
+\end{equation}
+\emph{Source: \cite[eq.~(12)]{mertens}; this is the classical parameter identity, see also \cite{arasu2001}.}
+
+\paragraph{(2.3) (the value $-2$).} For $N = 4t-2 > 2$ no sequence has $\mathrm{PAF}(s) = -2$ at every nonzero shift.
+\emph{Source: \cite[\S3.3]{mertens}, derived there from (3).}
+
+\paragraph{(2.4) (the value $+2$).} For $N = 4t-2$, a sequence with $\mathrm{PAF}(s) = +2$ at every nonzero shift requires
+\begin{equation}
+3t \;=\; u^2 + 2, \quad u \in \mathbb{Z}, \qquad \text{that is} \quad N = 2,\, 6,\, 22,\, 26,\, 66,\, \dots
+\end{equation}
+\emph{Source: \cite[eq.~(37)]{mertens}.}
+
+\paragraph{(2.5)} For $N=6$ such sequences exist: the $(6,1,0)$ difference set gives $\mathrm{PAF}(s)=+2$ at every nonzero shift.
+\emph{Source: \cite[\S3.3]{mertens}, table of Singer difference sets, together with the statement ``Except for $N=2$ and $N=6$, no such sequences are known''.}
+
+\section{The additional condition}
+
+\begin{theorem}
+Let $N = 4t-2 > 2$ and let $A$ be a binary sequence of period $N$ with $\mathrm{PAF}(s) = +2$ for every $s \not\equiv 0 \pmod N$. Then $t-1$ is a perfect square.
+\end{theorem}
+
+\begin{proof}
+By (2), the hypothesis gives $k - \lambda = t-1$ constant, so $D$ is an $(N,k,\lambda)$ cyclic difference set of order $n = k-\lambda = t-1$.
+
+Since $N$ is even, the group $\mathbb{Z}_N$ admits the nontrivial \emph{real} character $\chi(j) = (-1)^j$. For every nontrivial character of a difference set,
+\begin{equation}
+|\chi(D)|^2 \;=\; k - \lambda .
+\end{equation}
+\emph{Source: the classical group-ring identity $D D^{(-1)} = n \cdot 1 + \lambda G$; see \cite{arasu2001,baumert}.}
+
+Now
+\begin{equation}
+\chi(D) \;=\; \#\{\, j \in D : j \text{ even} \,\} - \#\{\, j \in D : j \text{ odd} \,\} \;\in\; \mathbb{Z},
+\end{equation}
+so $t-1 = n = \chi(D)^2$ is the square of an integer.
+\end{proof}
+
+The statement coincides with Schützenberger's theorem, ``if $v$ is even, $n$ must be a square'', recorded as Theorem 2.1 in \cite{baumert}. The proof above is self-contained and is included for that reason. What this note contributes is not the condition itself, but its application to (4), which we did not find in the literature on this problem.
+
+\begin{corollary}
+Condition (4) and Theorem~1 together are equivalent to
+\begin{equation}
+t-1 = x^2, \qquad 3x^2+1 = y^2, \qquad \text{that is} \quad y^2 - 3x^2 = 1,
+\end{equation}
+the Pell equation. Hence the only periods $N \equiv 2 \pmod 4$ for which a sequence of constant autocorrelation $+2$ can exist are
+\begin{equation}
+N = 4x^2+2 \quad \text{with } (x,y) \text{ a solution of } (7): \qquad N = 2,\, 6,\, 66,\, 902,\, 12546,\, 174726,\, \dots
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+By (4), $3t = u^2+2$, and by Theorem~1, $t-1 = x^2$. Substituting, $3x^2+3 = u^2+2$, that is $u^2 = 3x^2+1$; setting $y=u$ gives (7). The listed values come from the solutions $(x,y) = (0,1), (1,2), (4,7), (15,26), (56,99), (209,362), \dots$
+\end{proof}
+
+\begin{corollary}
+The periods $N=22$ and $N=26$, admitted by (4), are excluded.
+\end{corollary}
+
+\begin{proof}
+Here $t-1$ equals $5$ and $6$ respectively, and neither is a perfect square.
+\end{proof}
+
+\section{Verification}
+
+The checks were carried out with S1N, an artificial intelligence system for optimization created by the author, and with programs written for this note and included with it.
+
+\paragraph{(4.1) Exhaustive search.} Fixing $A_0 = +1$ and running through all remaining sequences, we counted those with $\mathrm{PAF}(s) = +2$ at every nonzero shift:
+
+\begin{center}
+\begin{tabular}{rrrcc}
+\toprule
+$N$ & sequences searched & found & admitted by (4) & admitted by Theorem 1 \\
+\midrule
+6  & 32 & \textbf{6} & yes & yes \\
+22 & 2\,097\,152 & \textbf{0} & yes & \textbf{no} \\
+26 & 33\,554\,432 & \textbf{0} & yes & \textbf{no} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two periods at which the two lists disagree yield zero, in agreement with Theorem~1. (For $N=6$ the six sequences found become twelve when the negated sequence is counted.)
+
+\paragraph{(4.2) The two conditions are independent.} Running through all sequences of period $N \le 22$ gives zero at $N=18$, where $t-1 = 4$ is a square but $3t = u^2+2$ fails, and zero at $N=22$, where the opposite happens. Neither condition follows from the other.
+
+\paragraph{(4.3) Formal verification.} Result (2.3), the case of the value $-2$, was formalised and verified with Lean~4 (version 4.29.1) over Mathlib, with no \texttt{sorry} and no \texttt{admit}, depending only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The formalised proof differs from the one in \cite{mertens}: it starts from the identity
+\begin{equation}
+\sum_{s=0}^{N-1} \mathrm{PAF}(s) \;=\; \Bigl(\sum_j A_j\Bigr)^{\!2},
+\end{equation}
+\emph{Source: this work,}
+which with $\mathrm{PAF}(0) = N$ and $\mathrm{PAF}(s) = -2$ at the remaining $N-1$ shifts would give $\bigl(\sum_j A_j\bigr)^2 = 2-N < 0$.
+
+\section{What remains open}
+
+After (8), the first undecided period is $N = 66$. There, existence is equivalent to that of a cyclic difference set with parameters $(66,26,10)$, or of its complement $(66,40,24)$. Neither is excluded by any of the conditions verified here: the order is $n = 16 = 4^2$, so Theorem~1 is satisfied, and so are (3) and the parity split. Ryser's conjecture, ``no cyclic difference sets exist with $\gcd(v,n)>1$'' \cite[\S1]{baumert}, predicts that it does not exist, since $\gcd(66,16)=2$, but it is a conjecture. We note that the theorem of Leung, Ma and Schmidt, ``no cyclic difference set exists with order $n$ a power of a prime $>3$ and $(n,v)>1$'' \cite[\S3.4]{baumert}, \cite{lms}, does not apply here, because its condition is on the prime and in this case the prime is $2$.
+
+A different and harder question also remains open: that of sequences whose autocorrelation takes \emph{both} values $\pm 2$. Their existence for every $N \equiv 2 \pmod 4$ is the conjecture of \cite[\S4.1]{mertens}, whose first undecided period is $N=86$.
+
+\section{A note on prior work}
+
+We did not find earlier publication of Theorem~1 or of Corollaries~1 and~2 as applied to this problem, having consulted Ding's slides and articles on the subject, the work of Mertens and Bessenrodt, Gordon's difference set repository \cite{gordon} and several bibliographic searches in six languages. Items (2.1) to (2.5) and Schützenberger's theorem are published and are cited above. Identity (5) is classical.
+
+\begin{remark}[a limitation worth stating]
+We were unable to consult the text of the survey by Jungnickel and Pott, \emph{Perfect and almost perfect sequences} \cite{jungnickel}, which is the standard reference on the subject and covers exactly this class of sequences; it is paywalled and we do not have access. It is entirely possible that Theorem~1, or the list (8), appear there. Anyone with access to that text should check this before taking what is presented here to be new. We will be grateful for any reference that corrects this assessment.
+\end{remark}
+
+\paragraph{Acknowledgements.} The computations were performed with S1N, an artificial intelligence system for optimization created by the author. AI assistants (Claude, and OpenAI Codex/GPT) took part in the work. No outside person has reviewed these results.
+
+\begin{thebibliography}{9}
+
+\bibitem{mertens} S. Mertens and C. Bessenrodt, \emph{On the ground states of the Bernasconi model}, J. Phys. A: Math. Gen. \textbf{31} (1998) 3731; \href{https://arxiv.org/abs/cond-mat/9707104}{arXiv:cond-mat/9707104}.
+
+\bibitem{arasu2001} K. T. Arasu, C. Ding, T. Helleseth, P. V. Kumar and H. Martinsen, \emph{Almost difference sets and their sequences with optimal autocorrelation}, IEEE Trans. Inform. Theory \textbf{47} (2001) 2934--2943.
+
+\bibitem{baumert} L. D. Baumert and D. M. Gordon, \emph{On the existence of cyclic difference sets with small parameters}, \href{https://arxiv.org/abs/math/0304502}{arXiv:math/0304502} (2003).
+
+\bibitem{ding2008} C. Ding, \emph{Binary Sequences with Optimal Autocorrelation}, slides, HKUST, September 2008.
+
+\bibitem{lms} K. H. Leung, S. L. Ma and B. Schmidt, \emph{Nonexistence of abelian difference sets: Lander's conjecture for prime power orders}, Trans. Amer. Math. Soc. (as cited in \cite[\S3.4]{baumert}).
+
+\bibitem{lce} A. Lempel, M. Cohn and W. L. Eastman, \emph{A class of balanced binary sequences with optimal autocorrelation properties}, IEEE Trans. Inform. Theory \textbf{IT-23} (1977) 38--42.
+
+\bibitem{dhm} C. Ding, T. Helleseth and H. M. Martinsen, \emph{New families of binary sequences with optimal three-level autocorrelation}, IEEE Trans. Inform. Theory \textbf{47} (2001) 428--433.
+
+\bibitem{jungnickel} D. Jungnickel and A. Pott, \emph{Perfect and almost perfect sequences}, Discrete Applied Mathematics \textbf{95} (1999) 331--359. \textbf{Not consulted} (paywalled): see the limitation stated in \S6.
+
+\bibitem{gordon} D. M. Gordon, \emph{La Jolla Difference Sets Repository}, v2.0, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25249579}{doi:10.5281/zenodo.25249579}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{corolario}[teorema]{Corolario}
+\theoremstyle{definition}
+\newtheorem*{observacion}{Observación}
+
+\title{Una condición necesaria adicional para las sucesiones binarias\\de autocorrelación periódica constante y periodo $N \equiv 2 \pmod 4$}
+\author{Juan Luis Linares O.\\\small ORCID: 0009-0007-6510-8409}
+\date{30 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Una sucesión binaria de periodo $N$ tiene \emph{autocorrelación constante} si su autocorrelación periódica toma un mismo valor en todos los desplazamientos no nulos. Para $N \equiv 2 \pmod 4$ ese valor sólo puede ser $+2$ o $-2$, y la cuestión de si tales sucesiones existen fue planteada como problema abierto por Ding~\cite{ding2008}. Mertens y Bessenrodt~\cite{mertens} habían establecido antes dos hechos: que el valor $-2$ es imposible para $N>2$, y que el valor $+2$ exige $3t = u^2+2$ con $u$ entero, donde $N = 4t-2$. En esta nota añadimos una segunda condición necesaria independiente: \textbf{$t-1$ debe ser además un cuadrado perfecto}. Las dos juntas equivalen a una ecuación de Pell y reducen los periodos admisibles de $N = 2, 6, 22, 26, 66, \dots$ a $N = 2, 6, 66, 902, 12546, \dots$. En particular quedan excluidos $N=22$ y $N=26$, lo que comprobamos además por recorrido exhaustivo. La demostración del caso $-2$ se verificó de forma independiente con el asistente de pruebas Lean~4.
+\end{abstract}
+
+\section{Introducción}
+
+Sea $A = (A_0, \dots, A_{N-1})$ con $A_j \in \{+1,-1\}$. Su autocorrelación periódica en el desplazamiento $s$ es
+\begin{equation}
+\mathrm{PAF}(s) \;=\; \sum_{j=0}^{N-1} A_j \, A_{j+s}, \qquad \text{índices módulo } N.
+\end{equation}
+\emph{Fuente: \cite[ec.~(3)]{mertens}; \cite{ding2008}.}
+
+Si $\mathrm{PAF}(s)$ toma un mismo valor para todo $s \not\equiv 0$, la sucesión se llama \emph{perfecta} en~\cite{mertens} y el conjunto de sus posiciones es un conjunto de diferencias cíclico \cite[\S2]{mertens}. Según el resto de $N$ módulo $4$, el mejor valor posible es $-1$, $1$, $2$ o $0$ \cite{ding2008}; para $N \equiv 2 \pmod 4$ es $\pm 2$.
+
+El problema que motiva esta nota es el \textbf{problema abierto 3} de Ding \cite[p.~14]{ding2008}, que en su formulación original dice:
+
+\begin{quote}
+\emph{Prove or disprove that no binary sequence of period $N \equiv 2 \pmod 4$ with only out-of-phase autocorrelation $2$ (respectively $-2$) exists.}
+\end{quote}
+
+En la misma página se señala que el caso de sucesiones equilibradas es sencillo, y que no se conocían ejemplos. Conviene aclarar de entrada que la literatura ya contenía parte de la respuesta: en~\cite{mertens} aparece tanto la exclusión del valor $-2$ como una condición necesaria para el valor $+2$, y también el ejemplo de $N=6$. Esta nota no reabre esos puntos; añade una condición más.
+
+Seguimos la parametrización de~\cite{mertens}: $N = 4t-2$, con $t$ entero. Escribimos $D = \{\,j : A_j = +1\,\}$, $k = |D|$ y $\lambda_s = |D \cap (D+s)|$.
+
+\section{Lo ya conocido}
+
+\paragraph{(2.1)} La autocorrelación con los parámetros del conjunto:
+\begin{equation}
+\mathrm{PAF}(s) \;=\; N - 4(k-\lambda_s).
+\end{equation}
+\emph{Fuente: \cite[ec.~(7)]{mertens}.}
+
+De (2), que $\mathrm{PAF}(s)$ sea constante equivale a que $\lambda_s$ lo sea, es decir a que $D$ sea un conjunto de diferencias cíclico $(N,k,\lambda)$; en \cite[\S2]{mertens} se dice que ``cyclic difference sets and binary sequences with constant off-peak autocorrelations are essentially the same objects''.
+
+\paragraph{(2.2)} Todo conjunto de diferencias $(N,k,\lambda)$ cumple
+\begin{equation}
+k(k-1) \;=\; \lambda (N-1).
+\end{equation}
+\emph{Fuente: \cite[ec.~(12)]{mertens}; es la identidad clásica de parámetros, véase también \cite{arasu2001}.}
+
+\paragraph{(2.3) (valor $-2$).} Para $N = 4t-2 > 2$ no existe ninguna sucesión con $\mathrm{PAF}(s) = -2$ en todos los desplazamientos no nulos.
+\emph{Fuente: \cite[\S3.3]{mertens}, deducido allí de (3).}
+
+\paragraph{(2.4) (valor $+2$).} Para $N = 4t-2$, una sucesión con $\mathrm{PAF}(s) = +2$ en todos los desplazamientos no nulos exige
+\begin{equation}
+3t \;=\; u^2 + 2, \quad u \in \mathbb{Z}, \qquad \text{es decir} \quad N = 2,\, 6,\, 22,\, 26,\, 66,\, \dots
+\end{equation}
+\emph{Fuente: \cite[ec.~(37)]{mertens}.}
+
+\paragraph{(2.5)} Para $N=6$ tales sucesiones existen: el conjunto $(6,1,0)$ da $\mathrm{PAF}(s)=+2$ en todos los desplazamientos no nulos.
+\emph{Fuente: \cite[\S3.3]{mertens}, tabla de conjuntos de Singer, junto con la frase ``Except for $N=2$ and $N=6$, no such sequences are known''.}
+
+\section{La condición adicional}
+
+\begin{teorema}
+Sea $N = 4t-2 > 2$ y sea $A$ una sucesión binaria de periodo $N$ con $\mathrm{PAF}(s) = +2$ para todo $s \not\equiv 0 \pmod N$. Entonces $t-1$ es un cuadrado perfecto.
+\end{teorema}
+
+\begin{proof}[Demostración]
+Por (2), la hipótesis da $k - \lambda = t-1$ constante, luego $D$ es un conjunto de diferencias cíclico $(N,k,\lambda)$ de orden $n = k-\lambda = t-1$.
+
+Como $N$ es par, el grupo $\mathbb{Z}_N$ admite el carácter no trivial \emph{real} $\chi(j) = (-1)^j$. Para todo carácter no trivial de un conjunto de diferencias vale
+\begin{equation}
+|\chi(D)|^2 \;=\; k - \lambda .
+\end{equation}
+\emph{Fuente: la identidad clásica del anillo de grupo $D D^{(-1)} = n \cdot 1 + \lambda G$; véase \cite{arasu2001,baumert}.}
+
+Ahora bien,
+\begin{equation}
+\chi(D) \;=\; \#\{\, j \in D : j \text{ par} \,\} - \#\{\, j \in D : j \text{ impar} \,\} \;\in\; \mathbb{Z},
+\end{equation}
+de modo que $t-1 = n = \chi(D)^2$ es el cuadrado de un entero.
+\end{proof}
+
+El enunciado coincide con el teorema de Schützenberger, ``if $v$ is even, $n$ must be a square'', recogido como teorema 2.1 en \cite{baumert}. La demostración de arriba es autocontenida y se incluye por ese motivo. Lo que esta nota aporta no es la condición en sí, sino su aplicación a (4), que no hemos hallado en la literatura del problema.
+
+\begin{corolario}
+Las condiciones (4) y el teorema~1 juntas equivalen a
+\begin{equation}
+t-1 = x^2, \qquad 3x^2+1 = y^2, \qquad \text{es decir} \quad y^2 - 3x^2 = 1,
+\end{equation}
+la ecuación de Pell. Por tanto, los únicos periodos $N \equiv 2 \pmod 4$ para los que puede existir una sucesión de autocorrelación constante $+2$ son
+\begin{equation}
+N = 4x^2+2 \quad \text{con } (x,y) \text{ solución de } (7): \qquad N = 2,\, 6,\, 66,\, 902,\, 12546,\, 174726,\, \dots
+\end{equation}
+\end{corolario}
+
+\begin{proof}[Demostración]
+Por (4), $3t = u^2+2$, y por el teorema~1, $t-1 = x^2$. Sustituyendo, $3x^2+3 = u^2+2$, es decir $u^2 = 3x^2+1$; con $y=u$ se obtiene (7). Los valores de la lista salen de las soluciones $(x,y) = (0,1), (1,2), (4,7), (15,26), (56,99), (209,362), \dots$
+\end{proof}
+
+\begin{corolario}
+Quedan excluidos los periodos $N=22$ y $N=26$, admitidos por (4).
+\end{corolario}
+
+\begin{proof}[Demostración]
+Aquí $t-1$ vale $5$ y $6$ respectivamente, y ninguno es un cuadrado perfecto.
+\end{proof}
+
+\section{Verificación}
+
+Las comprobaciones se hicieron con S1N, una inteligencia artificial de optimización creada por el autor, y con programas escritos para esta nota e incluidos con ella.
+
+\paragraph{(4.1) Recorrido exhaustivo.} Fijando $A_0 = +1$ y recorriendo todas las sucesiones restantes, se contaron las que tienen $\mathrm{PAF}(s) = +2$ en todos los desplazamientos no nulos:
+
+\begin{center}
+\begin{tabular}{rrrcc}
+\toprule
+$N$ & sucesiones recorridas & halladas & admitido por (4) & admitido por el teorema 1 \\
+\midrule
+6  & 32 & \textbf{6} & sí & sí \\
+22 & 2\,097\,152 & \textbf{0} & sí & \textbf{no} \\
+26 & 33\,554\,432 & \textbf{0} & sí & \textbf{no} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Los dos periodos en que las dos listas discrepan dan cero, de acuerdo con el teorema~1. (En $N=6$ las seis sucesiones halladas son doce al contar la negada.)
+
+\paragraph{(4.2) Las dos condiciones son independientes.} Recorriendo todas las sucesiones de periodo $N \le 22$ se obtiene cero en $N=18$, donde $t-1 = 4$ es cuadrado pero $3t = u^2+2$ falla, y cero en $N=22$, donde ocurre lo contrario. Ninguna de las dos condiciones es consecuencia de la otra.
+
+\paragraph{(4.3) Verificación formal.} El resultado (2.3), el caso del valor $-2$, se formalizó y verificó con Lean~4 (versión 4.29.1) sobre Mathlib, sin \texttt{sorry} ni \texttt{admit}, dependiendo sólo de los axiomas estándar \texttt{propext}, \texttt{Classical.choice} y \texttt{Quot.sound}. La demostración formalizada es distinta de la de \cite{mertens}: parte de la identidad
+\begin{equation}
+\sum_{s=0}^{N-1} \mathrm{PAF}(s) \;=\; \Bigl(\sum_j A_j\Bigr)^{\!2},
+\end{equation}
+\emph{Fuente: este trabajo,}
+que con $\mathrm{PAF}(0) = N$ y $\mathrm{PAF}(s) = -2$ en los $N-1$ desplazamientos restantes daría $\bigl(\sum_j A_j\bigr)^2 = 2-N < 0$.
+
+\section{Lo que queda abierto}
+
+Tras (8), el primer periodo no decidido es $N = 66$. Allí la existencia equivale a la de un conjunto de diferencias cíclico de parámetros $(66,26,10)$, o de su complemento $(66,40,24)$. Ninguno queda excluido por las condiciones verificadas aquí: el orden es $n = 16 = 4^2$, de modo que el teorema~1 se cumple, y también se cumplen (3) y el reparto por paridad. La conjetura de Ryser, ``no cyclic difference sets exist with $\gcd(v,n)>1$'' \cite[\S1]{baumert}, predice que no existe, dado que $\gcd(66,16)=2$, pero es una conjetura. Señalamos que el teorema de Leung, Ma y Schmidt, ``no cyclic difference set exists with order $n$ a power of a prime $>3$ and $(n,v)>1$'' \cite[\S3.4]{baumert}, \cite{lms}, no se aplica aquí, porque su condición es sobre el primo y en este caso el primo es $2$.
+
+Queda igualmente abierta una cuestión distinta y más difícil: la de las sucesiones cuya autocorrelación toma los \emph{dos} valores $\pm 2$. Su existencia para todo $N \equiv 2 \pmod 4$ es la conjetura de \cite[\S4.1]{mertens}, cuyo primer periodo sin decidir es $N=86$.
+
+\section{Nota sobre antecedentes}
+
+No hallamos publicación anterior del teorema~1 ni de los corolarios~1 y~2 aplicados a este problema, tras consultar las transparencias y los artículos de Ding sobre el tema, el trabajo de Mertens y Bessenrodt, el repositorio de conjuntos de diferencias de Gordon \cite{gordon} y varias búsquedas bibliográficas en seis idiomas. Los puntos (2.1) a (2.5) y el teorema de Schützenberger están publicados y se citan arriba. La identidad (5) es clásica.
+
+\begin{observacion}[una limitación que conviene declarar]
+No pudimos consultar el texto del artículo de revisión de Jungnickel y Pott, \emph{Perfect and almost perfect sequences} \cite{jungnickel}, que es la referencia obligada del tema y cubre exactamente esta clase de sucesiones; su acceso es de pago y no lo tenemos. Es perfectamente posible que el teorema~1, o la lista (8), figuren allí. Quien disponga de ese texto debería comprobarlo antes de dar por nuevo lo que aquí se presenta. Agradecemos de antemano cualquier referencia que corrija esta apreciación.
+\end{observacion}
+
+\paragraph{Agradecimientos.} Los cálculos se hicieron con S1N, una inteligencia artificial de optimización creada por el autor. Participaron asistentes de inteligencia artificial (Claude y OpenAI Codex/GPT). Ninguna persona ajena ha revisado estos resultados.
+
+\begin{thebibliography}{9}
+
+\bibitem{mertens} S. Mertens y C. Bessenrodt, \emph{On the ground states of the Bernasconi model}, J. Phys. A: Math. Gen. \textbf{31} (1998) 3731; \href{https://arxiv.org/abs/cond-mat/9707104}{arXiv:cond-mat/9707104}.
+
+\bibitem{arasu2001} K. T. Arasu, C. Ding, T. Helleseth, P. V. Kumar y H. Martinsen, \emph{Almost difference sets and their sequences with optimal autocorrelation}, IEEE Trans. Inform. Theory \textbf{47} (2001) 2934--2943.
+
+\bibitem{baumert} L. D. Baumert y D. M. Gordon, \emph{On the existence of cyclic difference sets with small parameters}, \href{https://arxiv.org/abs/math/0304502}{arXiv:math/0304502} (2003).
+
+\bibitem{ding2008} C. Ding, \emph{Binary Sequences with Optimal Autocorrelation}, transparencias, HKUST, septiembre de 2008.
+
+\bibitem{lms} K. H. Leung, S. L. Ma y B. Schmidt, \emph{Nonexistence of abelian difference sets: Lander's conjecture for prime power orders}, Trans. Amer. Math. Soc. (citado en \cite[\S3.4]{baumert}).
+
+\bibitem{lce} A. Lempel, M. Cohn y W. L. Eastman, \emph{A class of balanced binary sequences with optimal autocorrelation properties}, IEEE Trans. Inform. Theory \textbf{IT-23} (1977) 38--42.
+
+\bibitem{dhm} C. Ding, T. Helleseth y H. M. Martinsen, \emph{New families of binary sequences with optimal three-level autocorrelation}, IEEE Trans. Inform. Theory \textbf{47} (2001) 428--433.
+
+\bibitem{jungnickel} D. Jungnickel y A. Pott, \emph{Perfect and almost perfect sequences}, Discrete Applied Mathematics \textbf{95} (1999) 331--359. \textbf{No consultado} (acceso de pago): véase la limitación declarada en la \S6.
+
+\bibitem{gordon} D. M. Gordon, \emph{La Jolla Difference Sets Repository}, v2.0, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25249579}{doi:10.5281/zenodo.25249579}.
+
+\end{thebibliography}
+
+\end{document}
