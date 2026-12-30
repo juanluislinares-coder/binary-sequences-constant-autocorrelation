@@ -1,72 +1,38 @@
-# Una condición necesaria adicional para las sucesiones binarias de autocorrelación periódica constante y periodo N ≡ 2 (mód 4)
+# RETIRADA: Una condición necesaria adicional para las sucesiones binarias de autocorrelación periódica constante y periodo N ≡ 2 (mód 4)
 
-Juan Luis Linares O. · 30 de diciembre de 2026 · [ORCID 0009-0007-6510-8409](https://orcid.org/0009-0007-6510-8409)
+Juan Luis Linares O. · 30 de diciembre de 2026 · [ORCID 0009-0007-6510-8409](https://orcid.org/0009-0007-6510-8409) · *[English version](README.md)*
 
-## Qué es esto
+**Esta nota queda retirada. Sus resultados ya estaban publicados por otros autores y la versión 1 contiene errores. Pedimos no citarla y citar los trabajos de abajo.**
 
-Una nota corta sobre un problema abierto. Una sucesión binaria de periodo `N` tiene *autocorrelación constante*
-si su autocorrelación periódica toma un mismo valor en todos los desplazamientos no nulos. Para `N ≡ 2 (mód 4)`
-ese valor sólo puede ser `+2` o `−2`. Si tales sucesiones existen es el **problema abierto 3** de Ding (2008).
+## Quiénes demostraron estos resultados
 
-**Lo que ya estaba publicado, y así se acredita en la nota.** Mertens y Bessenrodt (1997) ya habían demostrado
-que el valor `−2` es imposible para `N > 2`, ya habían dado la condición necesaria `3t = u² + 2` para el valor
-`+2` (su ecuación 37, con `N = 4t−2`) y ya habían dejado constancia de que hay ejemplos para `N = 6`. Las
-secciones 2.3, 2.4 y 2.5 de la nota recogen esos tres hechos con su fuente.
-
-**Lo que esta nota añade.** Una condición necesaria más: `t − 1` tiene que ser además un cuadrado perfecto.
-Sale del carácter real de orden 2 que existe porque `N` es par, y coincide con el teorema de Schützenberger
-para conjuntos de diferencias de orden par. Su aplicación a este problema es lo que no hallamos publicado.
-
-**Qué cambia.** Las dos condiciones juntas son la ecuación de Pell `y² − 3x² = 1`, así que los periodos
-admisibles pasan de
-
-```
-N = 2, 6, 22, 26, 66, 902, …        (una sola condición)
-N = 2, 6, 66, 902, 12546, …         (las dos)
-```
-
-En particular quedan fuera `N = 22` y `N = 26`. Los dos se recorrieron enteros: cero sucesiones.
-
-## Archivos
-
-| archivo | qué es |
+| lo que la versión 1 presentaba como propio | dónde estaba ya publicado |
 |---|---|
-| `note.pdf`, `note.tex` | la nota, en inglés |
-| `note_es.pdf`, `note_es.tex` | la nota, en español |
-| `verify.py` | comprueba todo lo que no necesita Lean; tarda menos de un segundo |
-| `search.cpp` | recorrido exhaustivo de los periodos 22 y 26 (35,6 millones de sucesiones) |
-| `lean/Ding24.lean` | la demostración formal, en Lean 4, del caso `−2` |
-| `SHA256SUMS.txt` | las sumas de comprobación de cada archivo |
+| la segunda condición (el orden debe ser un cuadrado perfecto, por el teorema de Schützenberger), aplicada a este problema | Jungnickel y Pott [1], sección 2, caso (IIIb) |
+| la lista reducida de periodos 6, 66, 902, 12546, 174726, … | Jungnickel y Pott [1], sección 2 y tabla 3 |
+| la ecuación de Pell de la que sale esa lista | Niu, Cao y Feng [2], lema 3.5 |
+| la exclusión de los periodos 22 y 26 | contenida en el teorema 2.6 de [1]: no existe ninguna para 6 < N ≤ 12545 |
 
-## Cómo comprobarlo
+Lo conocido llega mucho más lejos de lo que daba a entender la versión 1: el teorema 3.9 de [2] demuestra que no existe ninguna para 6 < N ≤ 33895685 (numeración de la versión de arXiv).
 
-```
-python3 -I verify.py
-```
-imprime diez comprobaciones y `10 of 10 checks passed`. Verifica la identidad de parámetros, los recorridos
-exhaustivos hasta el periodo 18, que ninguna condición implica la otra, que las dos juntas dan exactamente la
-lista de Pell, el ejemplo `(6,1,0)` y la identidad de suma que usa la prueba en Lean.
+## Errores de la versión 1
 
-```
-c++ -O3 -std=c++17 -o search search.cpp && ./search 22 && ./search 26
-```
-corre los dos recorridos exhaustivos (unos segundos). Los dos imprimen `0`.
+1. Dice que N = 66 es el primer periodo sin decidir. Es falso. Quedó excluido en [1], porque 2⁵ ≡ −1 (mód 33).
+2. Dice que no se halló publicación anterior. Tanto [1] como [2] habían salido en la propia búsqueda del autor y no se leyeron antes de publicar.
+3. Dice que se consultó el repositorio de conjuntos de diferencias de Gordon. Sus tablas no se consultaron.
+4. Tres identificadores de la ficha de Zenodo de la versión 1 llevan a artículos ajenos al tema. Los correctos son 10.1109/18.959271 (Arasu, Ding, Helleseth, Kumar y Martinsen), 10.1109/18.904555 (Ding, Helleseth y Martinsen) y 10.1109/TIT.1977.1055672 (Lempel, Cohn y Eastman).
+5. Los agradecimientos nombran a OpenAI Codex/GPT. Se le pidió revisar la nota, pero no entregó ningún texto.
 
-El archivo de Lean se comprobó con Lean 4.29.1 sobre Mathlib: sin `sorry`, sin `admit`, axiomas `propext`,
-`Classical.choice` y `Quot.sound`.
+Los recorridos exhaustivos de los periodos 22 y 26 y la demostración en Lean 4 del valor −2 son, hasta donde sabemos, correctos, pero no establecen nada nuevo. El caso del valor −2 está en Mertens y Bessenrodt [3], como ya decía la versión 1.
 
-## Una limitación que declaramos de frente
+El autor pide disculpas a los autores de [1] y [2], y a los lectores.
 
-No pudimos consultar el artículo de revisión de Jungnickel y Pott, *Perfect and almost perfect sequences*,
-Discrete Applied Mathematics **95** (1999) 331–359, que es la referencia obligada de esta clase de sucesiones;
-su acceso es de pago. Es perfectamente posible que la condición que aquí se añade, o la lista reducida,
-figuren en él. Quien tenga acceso debería comprobarlo antes de dar esto por nuevo. Agradeceremos cualquier
-referencia que lo corrija.
+## Referencias
 
-Ninguna persona ajena ha revisado estos resultados. Los cálculos se hicieron con S1N, una inteligencia
-artificial de optimización creada por el autor; participaron asistentes de inteligencia artificial (Claude y
-OpenAI Codex/GPT).
+[1] D. Jungnickel y A. Pott, *Perfect and almost perfect sequences*, Discrete Applied Mathematics **95** (1999) 331–359. [doi:10.1016/S0166-218X(99)00085-2](https://doi.org/10.1016/S0166-218X(99)00085-2)
 
-## Licencia
+[2] X. Niu, H. Cao y K. Feng, *Binary periodic sequences with 2-level autocorrelation values*, Discrete Mathematics (2020). [doi:10.1016/j.disc.2019.111723](https://doi.org/10.1016/j.disc.2019.111723); versión previa *Non-existence of perfect binary sequences*, [arXiv:1804.03808](https://arxiv.org/abs/1804.03808)
 
-CC BY 4.0. Ver `LICENSE`.
+[3] S. Mertens y C. Bessenrodt, *On the ground states of the Bernasconi model*, J. Phys. A: Math. Gen. **31** (1998) 3731–3749. [doi:10.1088/0305-4470/31/16/004](https://doi.org/10.1088/0305-4470/31/16/004)
+
+La versión 1 sigue disponible, sólo como constancia, en [doi:10.5281/zenodo.25797904](https://doi.org/10.5281/zenodo.25797904).

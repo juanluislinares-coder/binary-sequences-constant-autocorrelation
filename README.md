@@ -1,71 +1,38 @@
-# An additional necessary condition for binary sequences of constant periodic autocorrelation and period N ≡ 2 (mod 4)
+# WITHDRAWN: An additional necessary condition for binary sequences of constant periodic autocorrelation and period N ≡ 2 (mod 4)
 
-Juan Luis Linares O. · 30 December 2026 · [ORCID 0009-0007-6510-8409](https://orcid.org/0009-0007-6510-8409)
+Juan Luis Linares O. · 30 December 2026 · [ORCID 0009-0007-6510-8409](https://orcid.org/0009-0007-6510-8409) · *[versión en español](LEEME.md)*
 
-## What this is
+**This note is withdrawn. Its results were already published by other authors, and version 1 contains errors. Please do not cite it; cite the works below.**
 
-A short note on one open problem. A binary sequence of period `N` has *constant autocorrelation* if its
-periodic autocorrelation takes one and the same value at every nonzero shift. For `N ≡ 2 (mod 4)` that value
-can only be `+2` or `−2`. Whether such sequences exist is **open problem 3** of Ding (2008).
+## Who proved these results
 
-**What was already published, and is credited as such in the note.** Mertens and Bessenrodt (1997) had already
-proved that the value `−2` is impossible for `N > 2`, had already given the necessary condition `3t = u² + 2`
-for the value `+2` (their equation 37, with `N = 4t−2`), and had already recorded that examples exist for
-`N = 6`. Sections 2.3, 2.4 and 2.5 of the note state these three facts with their source.
-
-**What this note adds.** One further necessary condition: `t − 1` must also be a perfect square. This follows
-from the real character of order 2 that exists because `N` is even, and coincides with Schützenberger's
-theorem for difference sets of even order. Its application to this problem is what we did not find published.
-
-**What it changes.** Together, the two conditions are the Pell equation `y² − 3x² = 1`, so the admissible
-periods drop from
-
-```
-N = 2, 6, 22, 26, 66, 902, …        (one condition)
-N = 2, 6, 66, 902, 12546, …         (both conditions)
-```
-
-In particular `N = 22` and `N = 26` are excluded. Both were searched exhaustively: zero sequences.
-
-## Files
-
-| file | what it is |
+| what version 1 presented as its own | where it was already published |
 |---|---|
-| `note.pdf`, `note.tex` | the note, in English |
-| `note_es.pdf`, `note_es.tex` | the note, in Spanish |
-| `verify.py` | checks every claim that does not need Lean; runs in under a second |
-| `search.cpp` | exhaustive search for periods 22 and 26 (35.6 million sequences) |
-| `lean/Ding24.lean` | the formal proof, in Lean 4, of the `−2` case |
-| `SHA256SUMS.txt` | checksums of every file |
+| the second condition (the order must be a perfect square, by Schützenberger's theorem), applied to this problem | Jungnickel and Pott [1], Section 2, case (IIIb) |
+| the reduced list of periods 6, 66, 902, 12546, 174726, … | Jungnickel and Pott [1], Section 2 and Table 3 |
+| the Pell equation behind that list | Niu, Cao and Feng [2], Lemma 3.5 |
+| the exclusion of the periods 22 and 26 | contained in Theorem 2.6 of [1]: no such sequence exists for 6 < N ≤ 12545 |
 
-## How to check it
+The known range is much larger than version 1 suggested: Theorem 3.9 of [2] proves that no such sequence exists for 6 < N ≤ 33895685 (numbering of the arXiv version).
 
-```
-python3 -I verify.py
-```
-prints ten checks and `10 of 10 checks passed`. It verifies the parameter identity, the exhaustive searches up
-to period 18, that neither condition implies the other, that the two conditions give exactly the Pell list, the
-`(6,1,0)` example, and the summation identity used in the Lean proof.
+## Errors in version 1
 
-```
-c++ -O3 -std=c++17 -o search search.cpp && ./search 22 && ./search 26
-```
-runs the two exhaustive searches (a few seconds). Both print `0`.
+1. It says that N = 66 is the first undecided period. That is false. It was excluded in [1], because 2⁵ ≡ −1 (mod 33).
+2. It says that no earlier publication was found. Both [1] and [2] had appeared in the author's own literature search and were not read before publishing.
+3. It says that Gordon's difference set repository was consulted. Its tables were not.
+4. Three identifiers in the Zenodo record of version 1 point to unrelated articles. The correct ones are 10.1109/18.959271 (Arasu, Ding, Helleseth, Kumar and Martinsen), 10.1109/18.904555 (Ding, Helleseth and Martinsen) and 10.1109/TIT.1977.1055672 (Lempel, Cohn and Eastman).
+5. The acknowledgements mention OpenAI Codex/GPT. Its review of the note was requested but returned no text.
 
-The Lean file was checked with Lean 4.29.1 over Mathlib: no `sorry`, no `admit`, axioms `propext`,
-`Classical.choice`, `Quot.sound`.
+The exhaustive searches for periods 22 and 26 and the Lean 4 proof for the value −2 are, to our knowledge, correct, but they establish nothing new. The case of the value −2 is in Mertens and Bessenrodt [3], as version 1 already said.
 
-## A limitation we state openly
+The author apologises to the authors of [1] and [2], and to readers.
 
-We could not consult the survey by Jungnickel and Pott, *Perfect and almost perfect sequences*, Discrete
-Applied Mathematics **95** (1999) 331–359, which is the standard reference on this class of sequences; it is
-paywalled. It is entirely possible that the condition added here, or the reduced list, appear in it. Anyone
-with access should check that before taking this to be new. We will be grateful for any reference that
-corrects this.
+## References
 
-No outside person has reviewed these results. The computations were done with S1N, an artificial intelligence
-system for optimization created by the author; AI assistants (Claude, and OpenAI Codex/GPT) took part.
+[1] D. Jungnickel and A. Pott, *Perfect and almost perfect sequences*, Discrete Applied Mathematics **95** (1999) 331–359. [doi:10.1016/S0166-218X(99)00085-2](https://doi.org/10.1016/S0166-218X(99)00085-2)
 
-## License
+[2] X. Niu, H. Cao and K. Feng, *Binary periodic sequences with 2-level autocorrelation values*, Discrete Mathematics (2020). [doi:10.1016/j.disc.2019.111723](https://doi.org/10.1016/j.disc.2019.111723); preprint *Non-existence of perfect binary sequences*, [arXiv:1804.03808](https://arxiv.org/abs/1804.03808)
 
-CC BY 4.0. See `LICENSE`.
+[3] S. Mertens and C. Bessenrodt, *On the ground states of the Bernasconi model*, J. Phys. A: Math. Gen. **31** (1998) 3731–3749. [doi:10.1088/0305-4470/31/16/004](https://doi.org/10.1088/0305-4470/31/16/004)
+
+Version 1 remains available, for the record only, at [doi:10.5281/zenodo.25797904](https://doi.org/10.5281/zenodo.25797904).
